@@ -863,6 +863,76 @@ section{padding:50px 20px;}
   </div>
 </section>
 
+<!-- ══ RSVP ══ -->
+<section>
+  <div class="sec-inner reveal">
+    <div class="sec-card">
+      <span class="orn">💌</span>
+      <span class="sec-lbl">Pengesahan Kehadiran</span>
+      <h2 class="sec-title">RSVP</h2>
+      <p class="sec-body">Mohon sahkan kehadiran anda sebelum <strong style="color:var(--rose)">20 Disember 2026</strong>.</p>
+
+      <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+        <div class="fg">
+          <label>Nama Penuh *</label>
+          <input type="text" placeholder="Nama anda" required>
+        </div>
+        <div class="fg">
+          <label>No. Telefon</label>
+          <input type="tel" placeholder="01x-xxxxxxx">
+        </div>
+        <div class="fg">
+          <label>Kehadiran *</label>
+          <select required>
+            <option value="">-- Pilih --</option>
+            <option value="ya">✅ Ya, saya hadir</option>
+            <option value="tidak">❌ Tidak dapat hadir</option>
+            <option value="mungkin">🤔 Mungkin hadir</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Bilangan Tetamu (termasuk anda)</label>
+          <select>
+            <option value="1">1 orang</option>
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+            <option value="4">4 orang</option>
+            <option value="5">5 orang</option>
+            <option value="6+">6 orang ke atas</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Ucapan / Doa Restu</label>
+          <textarea rows="3" placeholder="Titip ucapan buat pengantin... 🌸"></textarea>
+        </div>
+        <button type="submit" class="rsvp-btn">✦ &nbsp;Hantar RSVP&nbsp; ✦</button>
+      </form>
+
+      <div class="rsvp-ok" id="rsvpSuccess">
+        🌸 Terima kasih! RSVP anda telah diterima.<br>
+        <span style="font-size:12px;opacity:.8;">Kami nantikan kehadiran anda!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ UCAPAN ══ -->
+<section>
+  <div class="sec-inner reveal">
+    <div class="sec-card">
+      <span class="orn">💝</span>
+      <span class="sec-lbl">Ucapan & Doa Restu</span>
+      <h2 class="sec-title">Kata-Kata Tetamu</h2>
+      <p class="sec-body" style="margin-bottom:16px;">Setiap ucapan anda amat bermakna buat kami. 🌸</p>
+      <div id="wishesList">
+        <div style="color:var(--text-light);font-size:13px;padding:20px 0;">
+          Memuatkan ucapan... 💫
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ BOTTOM FLOWERS + CLOSING ══ -->
 <div class="bottom-flowers-section">
   <!-- Bottom floral strip -->
@@ -1036,7 +1106,7 @@ document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
 
 
 // ═══ Google Sheet ═══
-var scriptURL = 'https://script.google.com/macros/s/XXXXXXXXXXXXXXX/exec'; // ← tukar link Apps Script anda
+var scriptURL = 'https://script.google.com/macros/s/AKfycbxOc5A-0Pn1oNsTzYfwwqSKupbqG4mSJKnsXwN5Q8WKQNPtfHjymyaiYCXwNcaCefOv/exec'; // ← tukar link Apps Script anda
 
 function submitRSVP(e) {
   e.preventDefault();
