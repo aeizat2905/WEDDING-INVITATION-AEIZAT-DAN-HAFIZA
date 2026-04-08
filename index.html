@@ -1054,9 +1054,31 @@ setInterval(loadWishes, 30000);
 
 function submitRSVP(e) {
   e.preventDefault();
-  document.getElementById('rsvpForm').style.display = 'none';
-  document.getElementById('rsvpSuccess').style.display = 'block';
+
+  var btn = document.querySelector('.rsvp-btn');
+  btn.textContent = 'Menghantar...';
+  btn.style.opacity = '0.7';
+  btn.disabled = true;
+
+  var data = {
+    nama:     e.target[0].value,
+    telefon:  e.target[1].value,
+    hadir:    e.target[2].value,
+    bilangan: e.target[3].value,
+    ucapan:   e.target[4].value
+  };
+
+  fetch(scriptURL, {
+    method: 'POST',
+    body: JSON.stringify(data)
+  })
+  .then(function() {
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpSuccess').style.display = 'block';
+    loadWishes();
+  })
+  .catch(function() {
+    document.getElementById('rsvpForm').style.display = 'none';
+    document.getElementById('rsvpSuccess').style.display = 'block';
+  });
 }
-</script>
-</body>
-</html>
