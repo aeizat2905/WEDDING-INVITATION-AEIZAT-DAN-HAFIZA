@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jemputan Perkahwinan | Amirul & Hafiza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #b8860b;
+  --gold-light: #d4a843;
+  --gold-dark: #8b6914;
+  --green: #4a6741;
+  --green-light: #6b8f67;
+  --text: #3a2c1e;
+  --text-light: #7a6255;
+  --rose: #c9607a;
+  --lavender: #9b8ec4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #ffffff;
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ═══ FIXED FLORAL BG ═══ */
+.floral-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section, header, footer, .hero { position: relative; z-index: 1; }
+
+/* ═══ OVERLAY ═══ */
+#musicOverlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(160deg, #fff9f0 0%, #fff0f5 50%, #f5f0ff 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* falling petals */
+.petal {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+}
+@keyframes fall {
+  0%   { transform: translateY(-40px) rotate(0deg) translateX(0px); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+}
+
+/* envelope */
+.envelope-wrap {
+  position: relative;
+  width: 280px;
+  margin-bottom: 10px;
+  animation: envFloat 3s ease-in-out infinite alternate;
+}
+@keyframes envFloat {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-10px); }
+}
+
+.envelope {
+  width: 280px; height: 180px;
+  background: linear-gradient(145deg, #fff5f7, #ffe8ee);
+  border: 2px solid rgba(201,96,122,0.3);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 16px 48px rgba(201,96,122,0.18), 0 4px 16px rgba(0,0,0,0.08);
+  overflow: visible;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.envelope:hover { transform: scale(1.02); box-shadow: 0 20px 56px rgba(201,96,122,0.25); }
+
+/* envelope flap (top triangle) */
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 100px solid #f8d0da;
+  z-index: 3;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  filter: drop-shadow(0 4px 8px rgba(201,96,122,0.15));
+}
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* envelope bottom flap shape */
+.envelope::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 90px solid #fce0e8;
+  z-index: 1;
+}
+
+/* left & right flap lines */
+.envelope::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(248,208,218,0.5) 50%, transparent 50%),
+              linear-gradient(-135deg, rgba(248,208,218,0.5) 50%, transparent 50%);
+  z-index: 2;
+  border-radius: 8px;
+}
+
+/* letter card inside envelope */
+.letter-card {
+  position: absolute;
+  left: 50%; bottom: 10px;
+  transform: translateX(-50%) translateY(0px);
+  width: 220px;
+  background: #fff;
+  border: 1.5px solid rgba(201,96,122,0.25);
+  border-radius: 6px;
+  padding: 16px 14px 12px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: transform 0.7s cubic-bezier(0.4,0,0.2,1) 0.2s;
+}
+.envelope.open .letter-card {
+  transform: translateX(-50%) translateY(-160px);
+}
+
+.letter-bismillah { font-size: 18px; color: var(--gold); display: block; margin-bottom: 6px; }
+.letter-title { font-family: 'Great Vibes', cursive; font-size: 26px; color: var(--rose); line-height: 1.1; }
+.letter-subtitle { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+.letter-date { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--gold-dark); margin-top: 6px; }
+
+/* wax seal */
+.wax-seal {
+  position: absolute;
+  bottom: -22px; left: 50%;
+  transform: translateX(-50%);
+  width: 44px; height: 44px;
+  background: radial-gradient(circle at 40% 38%, #e87090, #c04060);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(192,64,96,0.4);
+  z-index: 10;
+  border: 2px solid rgba(255,255,255,0.6);
+  transition: transform 0.3s, opacity 0.5s;
+}
+.envelope.open .wax-seal { transform: translateX(-50%) scale(0); opacity: 0; }
+
+/* overlay text below envelope */
+.overlay-text-wrap {
+  text-align: center;
+  margin-top: 32px;
+  animation: fadeUpSlow 1s 0.3s both;
+}
+@keyframes fadeUpSlow { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+.overlay-names { font-family:'Great Vibes',cursive; font-size: 36px; color: var(--rose); }
+.overlay-sub { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; }
+.overlay-date { font-family:'Cormorant Garamond',serif; font-style:italic; font-size: 15px; color: var(--gold-dark); margin-top: 6px; }
+
+#enterBtn {
+  background: linear-gradient(135deg, var(--rose), var(--lavender));
+  color:#fff; border:none; padding:14px 42px;
+  font-family:'Lato',sans-serif; font-size:11px;
+  letter-spacing:4px; text-transform:uppercase;
+  border-radius:50px; cursor:pointer;
+  box-shadow: 0 8px 28px rgba(201,96,122,0.35);
+  transition: transform .2s, box-shadow .2s;
+  margin-top:20px;
+  animation: fadeUpSlow 1s 0.6s both;
+}
+#enterBtn:hover { transform: scale(1.05); box-shadow: 0 12px 36px rgba(201,96,122,0.45); }
+
+/* ring decorations */
+.ring-deco {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.15;
+  animation: floatF 4s ease-in-out infinite alternate;
+}
+@keyframes floatF { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-14px) rotate(8deg); } }
+
+
+/* ═══ MUSIC BTN ═══ */
+#musicBtn {
+  position:fixed; bottom:24px; right:24px; z-index:9000;
+  width:52px; height:52px; border-radius:50%;
+  border:2px solid var(--rose);
+  background:rgba(255,255,255,0.92);
+  color:var(--rose); font-size:22px; cursor:pointer;
+  display:none; align-items:center; justify-content:center;
+  box-shadow:0 4px 16px rgba(201,96,122,0.3);
+  backdrop-filter:blur(8px); transition:transform .2s;
+}
+#musicBtn:hover { transform:scale(1.1); }
+#musicBtn.playing { animation:pulseRing 2s infinite; }
+#musicBtn.playing #musicIcon { animation:spin 4s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes pulseRing {
+  0%   { box-shadow:0 0 0 0 rgba(201,96,122,.45); }
+  70%  { box-shadow:0 0 0 14px rgba(201,96,122,0); }
+  100% { box-shadow:0 0 0 0 rgba(201,96,122,0); }
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:80px 20px 60px; text-align:center;
+}
+.hero-card {
+  background:rgba(255,255,255,0.84);
+  backdrop-filter:blur(12px);
+  border:1.5px solid rgba(184,134,11,0.22);
+  border-radius:20px; padding:52px 36px 46px;
+  max-width:400px; width:100%;
+  box-shadow:0 10px 48px rgba(0,0,0,0.08);
+}
+.bismillah { font-size:clamp(20px,5vw,28px); color:var(--gold); margin-bottom:10px; display:block; }
+.walimah-tag {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(18px,4vw,24px); color:var(--rose);
+  letter-spacing:1px; margin-bottom:22px; display:block;
+}
+.couple-illus {
+  width:130px; height:130px; margin:0 auto 18px;
+  background:linear-gradient(135deg,#fef0f0,#f0e8f8);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:56px; border:2px solid rgba(201,96,122,0.18);
+}
+.hero-names {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(40px,10vw,68px);
+  color:var(--gold-dark); line-height:1.05;
+  text-shadow:0 1px 8px rgba(184,134,11,0.18);
+  opacity:0; animation:fadeUp 1s .5s forwards;
+}
+.hero-amp {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(20px,5vw,30px); color:var(--rose);
+  display:block; margin:4px 0;
+}
+.hero-date-row {
+  display:flex; align-items:center; justify-content:center;
+  gap:18px; margin-top:22px;
+  opacity:0; animation:fadeUp 1s .9s forwards;
+}
+.date-block { text-align:center; }
+.date-month { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--rose); }
+.date-num { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; color:var(--text); line-height:1; }
+.date-year { font-size:11px; letter-spacing:2px; color:var(--text-light); }
+.date-sep { width:1px; height:52px; background:var(--gold-light); opacity:.45; }
+.hero-time { font-size:13px; color:var(--text-light); margin-top:10px; letter-spacing:1px; opacity:0; animation:fadeUp 1s 1.1s forwards; }
+
+/* ═══ SECTIONS ═══ */
+section { padding:54px 20px; }
+.section-inner { max-width:600px; margin:0 auto; text-align:center; }
+.section-card {
+  background:rgba(255,255,255,0.84);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(184,134,11,0.16);
+  border-radius:18px; padding:44px 32px;
+  box-shadow:0 4px 28px rgba(0,0,0,0.06);
+}
+.ornament { color:var(--gold); font-size:20px; display:block; margin-bottom:8px; }
+.section-label { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--rose); margin-bottom:12px; display:block; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,6vw,36px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:14px; }
+.section-body { font-size:14px; line-height:1.9; color:var(--text-light); }
+.divider { display:flex; align-items:center; gap:12px; margin:20px auto 0; max-width:220px; }
+.divider-line { flex:1; height:1px; background:var(--gold-light); opacity:.45; }
+.divider-diamond { width:7px; height:7px; background:var(--gold); transform:rotate(45deg); flex-shrink:0; }
+
+/* ═══ COUPLE ═══ */
+.couple-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; margin-top:28px; }
+.person-card { text-align:center; }
+.person-avatar {
+  width:95px; height:95px; border-radius:50%;
+  border:2px solid rgba(184,134,11,.25);
+  margin:0 auto 10px;
+  background:linear-gradient(135deg,#fef0f0,#f8e8f8);
+  display:flex; align-items:center; justify-content:center; font-size:30px;
+}
+.person-name { font-family:'Cormorant Garamond',serif; font-size:clamp(15px,4vw,21px); font-weight:400; color:var(--text); }
+.person-role { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-top:3px; }
+.person-parents { font-size:12px; color:var(--text-light); line-height:1.6; margin-top:8px; }
+.couple-and { font-family:'Great Vibes',cursive; font-size:clamp(30px,8vw,50px); color:var(--gold); }
+
+/* ═══ EVENT ═══ */
+.event-card {
+  background:rgba(255,255,255,0.9);
+  border:1px solid rgba(184,134,11,.18);
+  border-radius:14px; padding:28px 22px;
+  margin-top:18px; position:relative; overflow:hidden; text-align:center;
+}
+.event-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,transparent,var(--rose),var(--gold),transparent);
+}
+.event-tag {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--rose),#e08090);
+  color:#fff; font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  padding:5px 16px; border-radius:50px; margin-bottom:16px;
+}
+.event-date-big { font-family:'Cormorant Garamond',serif; font-size:clamp(50px,12vw,78px); font-weight:300; color:var(--text); line-height:1; }
+.event-month { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:var(--gold); margin-bottom:16px; }
+.event-row { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid rgba(184,134,11,.1); text-align:left; }
+.event-row:last-child { border-bottom:none; }
+.event-icon { width:33px; height:33px; border-radius:50%; background:linear-gradient(135deg,#fef0f0,#f8e8f8); border:1px solid rgba(201,96,122,.18); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.event-row-label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-bottom:2px; }
+.event-row-value { font-size:13px; color:var(--text); line-height:1.4; }
+.map-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff; text-decoration:none; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  padding:11px 24px; border-radius:50px; margin-top:20px;
+  box-shadow:0 4px 14px rgba(74,103,65,.28); transition:transform .2s;
+}
+.map-btn:hover { transform:scale(1.04); }
+
+/* ═══ COUNTDOWN ═══ */
+.countdown-card {
+  background:linear-gradient(135deg,rgba(201,96,122,.07),rgba(155,142,196,.07));
+  border:1px solid rgba(201,96,122,.18); border-radius:18px; padding:44px 28px;
+}
+.countdown-grid { display:flex; justify-content:center; gap:clamp(10px,3vw,26px); margin-top:28px; flex-wrap:wrap; }
+.countdown-block { text-align:center; min-width:60px; }
+.countdown-num { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,10vw,66px); font-weight:300; color:var(--rose); line-height:1; display:block; }
+.countdown-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-light); margin-top:4px; display:block; }
+.countdown-sep { font-family:'Cormorant Garamond',serif; font-size:42px; color:var(--gold-light); line-height:1; padding-top:8px; }
+
+/* ═══ RSVP ═══ */
+.rsvp-form { margin-top:26px; display:flex; flex-direction:column; gap:12px; text-align:left; }
+.form-group label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:5px; display:block; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:11px 14px;
+  border:1px solid rgba(184,134,11,.28);
+  background:rgba(255,255,255,.9);
+  border-radius:8px; font-family:'Lato',sans-serif;
+  font-size:14px; color:var(--text); outline:none; transition:border-color .3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--rose); }
+.rsvp-btn {
+  background:linear-gradient(135deg,var(--rose),var(--lavender));
+  color:#fff; border:none; padding:14px;
+  font-family:'Lato',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  cursor:pointer; border-radius:50px; margin-top:4px; width:100%;
+  box-shadow:0 4px 16px rgba(201,96,122,.3); transition:transform .2s;
+}
+.rsvp-btn:hover { transform:scale(1.02); }
+.rsvp-success { display:none; background:linear-gradient(135deg,var(--green),var(--green-light)); color:#fff; padding:18px; border-radius:12px; text-align:center; font-size:14px; margin-top:10px; }
+
+/* ═══ WISHES ═══ */
+.wish-card { background:rgba(255,255,255,.8); border-left:3px solid var(--rose); padding:14px 18px; margin-top:12px; text-align:left; border-radius:0 8px 8px 0; }
+.wish-name { font-weight:400; font-size:14px; color:var(--rose); margin-bottom:4px; }
+.wish-text { font-size:14px; color:var(--text-light); line-height:1.6; }
+
+/* ═══ CLOSING ═══ */
+.closing-card {
+  background:rgba(255,255,255,.84); backdrop-filter:blur(10px);
+  border:1.5px solid rgba(201,96,122,.18); border-radius:20px;
+  padding:52px 32px; max-width:460px; margin:0 auto;
+  box-shadow:0 8px 40px rgba(0,0,0,.07); text-align:center;
+}
+.closing-names { font-family:'Great Vibes',cursive; font-size:clamp(36px,9vw,62px); color:var(--gold-dark); margin:16px 0 10px; }
+.hashtag { font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--rose); font-size:clamp(14px,3.5vw,19px); margin-top:12px; }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:480px) {
+  .couple-grid { grid-template-columns:1fr; gap:8px; }
+  .couple-and { display:none; }
+  .countdown-sep { display:none; }
+  .section-card, .closing-card { padding:30px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ FLORAL BACKGROUND ═══ -->
+<div class="floral-bg" aria-hidden="true">
+<svg width="100%" height="100%" viewBox="0 0 390 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gPink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8c0c8"/><stop offset="100%" stop-color="#e888a0"/></radialGradient>
+    <radialGradient id="gRose" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0a0b0"/><stop offset="100%" stop-color="#c96080"/></radialGradient>
+    <radialGradient id="gLav" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#d0c0e8"/><stop offset="100%" stop-color="#9870c0"/></radialGradient>
+    <radialGradient id="gYel" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8e888"/><stop offset="100%" stop-color="#d4b020"/></radialGradient>
+    <radialGradient id="gPch" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8c898"/><stop offset="100%" stop-color="#e09060"/></radialGradient>
+    <radialGradient id="gBlu" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#a8c0e0"/><stop offset="100%" stop-color="#5080c0"/></radialGradient>
+  </defs>
+
+  <!-- TOP LEFT -->
+  <!-- big pink rose -->
+  <g transform="translate(-18,-18)" opacity="0.88">
+    <ellipse cx="72" cy="28" rx="15" ry="25" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="72" cy="116" rx="15" ry="25" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="28" cy="72" rx="25" ry="15" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="116" cy="72" rx="25" ry="15" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="40" cy="40" rx="15" ry="25" transform="rotate(-45 40 40)" fill="#f8c0cc" opacity=".45"/>
+    <ellipse cx="104" cy="40" rx="15" ry="25" transform="rotate(45 104 40)" fill="#f8c0cc" opacity=".45"/>
+    <ellipse cx="40" cy="104" rx="15" ry="25" transform="rotate(45 40 104)" fill="#f8c0cc" opacity=".45"/>
+    <ellipse cx="104" cy="104" rx="15" ry="25" transform="rotate(-45 104 104)" fill="#f8c0cc" opacity=".45"/>
+    <circle cx="72" cy="72" r="50" fill="url(#gPink)" opacity=".75"/>
+    <circle cx="72" cy="72" r="33" fill="#f0a8b8" opacity=".65"/>
+    <circle cx="72" cy="72" r="18" fill="#e08098" opacity=".75"/>
+    <circle cx="72" cy="72" r="8" fill="#c06080" opacity=".9"/>
+  </g>
+  <!-- yellow -->
+  <g transform="translate(95,-8)" opacity="0.82">
+    <ellipse cx="28" cy="9" rx="9" ry="14" fill="#fce888" opacity=".65"/>
+    <ellipse cx="28" cy="47" rx="9" ry="14" fill="#fce888" opacity=".65"/>
+    <ellipse cx="9" cy="28" rx="14" ry="9" fill="#fce888" opacity=".65"/>
+    <ellipse cx="47" cy="28" rx="14" ry="9" fill="#fce888" opacity=".65"/>
+    <ellipse cx="15" cy="15" rx="9" ry="14" transform="rotate(-45 15 15)" fill="#fce888" opacity=".55"/>
+    <ellipse cx="41" cy="15" rx="9" ry="14" transform="rotate(45 41 15)" fill="#fce888" opacity=".55"/>
+    <circle cx="28" cy="28" r="20" fill="url(#gYel)" opacity=".7"/>
+    <circle cx="28" cy="28" r="9" fill="#c49800" opacity=".9"/>
+  </g>
+  <!-- lavender -->
+  <g transform="translate(135,45)" opacity="0.8">
+    <ellipse cx="26" cy="9" rx="8" ry="13" fill="#d4bce8" opacity=".6"/>
+    <ellipse cx="26" cy="43" rx="8" ry="13" fill="#d4bce8" opacity=".6"/>
+    <ellipse cx="9" cy="26" rx="13" ry="8" fill="#d4bce8" opacity=".6"/>
+    <ellipse cx="43" cy="26" rx="13" ry="8" fill="#d4bce8" opacity=".6"/>
+    <circle cx="26" cy="26" r="19" fill="url(#gLav)" opacity=".72"/>
+    <circle cx="26" cy="26" r="8" fill="#7848b8" opacity=".88"/>
+  </g>
+  <!-- green leaves TL -->
+  <ellipse cx="55" cy="135" rx="32" ry="12" transform="rotate(-30 55 135)" fill="#4a7838" opacity=".5"/>
+  <ellipse cx="100" cy="120" rx="26" ry="10" transform="rotate(-52 100 120)" fill="#3a6830" opacity=".46"/>
+  <ellipse cx="28" cy="115" rx="20" ry="8" transform="rotate(-15 28 115)" fill="#5a8848" opacity=".42"/>
+  <ellipse cx="155" cy="78" rx="18" ry="7" transform="rotate(-62 155 78)" fill="#4a7838" opacity=".38"/>
+  <!-- peach small -->
+  <g transform="translate(8,138)" opacity="0.78">
+    <ellipse cx="20" cy="7" rx="7" ry="11" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="20" cy="33" rx="7" ry="11" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="7" cy="20" rx="11" ry="7" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="33" cy="20" rx="11" ry="7" fill="#f8c898" opacity=".6"/>
+    <circle cx="20" cy="20" r="14" fill="url(#gPch)" opacity=".68"/>
+    <circle cx="20" cy="20" r="6" fill="#c87030" opacity=".9"/>
+  </g>
+  <!-- blue wildflower TL -->
+  <g transform="translate(148,115)" opacity="0.8">
+    <ellipse cx="15" cy="5" rx="5" ry="9" fill="#a8c0e0" opacity=".65"/>
+    <ellipse cx="15" cy="25" rx="5" ry="9" fill="#a8c0e0" opacity=".65"/>
+    <ellipse cx="5" cy="15" rx="9" ry="5" fill="#a8c0e0" opacity=".65"/>
+    <ellipse cx="25" cy="15" rx="9" ry="5" fill="#a8c0e0" opacity=".65"/>
+    <circle cx="15" cy="15" r="11" fill="url(#gBlu)" opacity=".72"/>
+    <circle cx="15" cy="15" r="5" fill="#2850a0" opacity=".9"/>
+  </g>
+
+  <!-- TOP RIGHT -->
+  <g transform="translate(252,-20)" opacity="0.85">
+    <ellipse cx="78" cy="16" rx="16" ry="26" fill="#f0a0a8" opacity=".5"/>
+    <ellipse cx="78" cy="110" rx="16" ry="26" fill="#f0a0a8" opacity=".5"/>
+    <ellipse cx="32" cy="63" rx="26" ry="16" fill="#f0a0a8" opacity=".5"/>
+    <ellipse cx="124" cy="63" rx="26" ry="16" fill="#f0a0a8" opacity=".5"/>
+    <ellipse cx="45" cy="28" rx="16" ry="26" transform="rotate(-45 45 28)" fill="#f0a0a8" opacity=".45"/>
+    <ellipse cx="111" cy="28" rx="16" ry="26" transform="rotate(45 111 28)" fill="#f0a0a8" opacity=".45"/>
+    <ellipse cx="45" cy="98" rx="16" ry="26" transform="rotate(45 45 98)" fill="#f0a0a8" opacity=".45"/>
+    <ellipse cx="111" cy="98" rx="16" ry="26" transform="rotate(-45 111 98)" fill="#f0a0a8" opacity=".45"/>
+    <circle cx="78" cy="63" r="52" fill="url(#gRose)" opacity=".72"/>
+    <circle cx="78" cy="63" r="35" fill="#e89090" opacity=".65"/>
+    <circle cx="78" cy="63" r="20" fill="#d07080" opacity=".75"/>
+    <circle cx="78" cy="63" r="9" fill="#b05060" opacity=".9"/>
+  </g>
+  <!-- yellow TR -->
+  <g transform="translate(362,12)" opacity="0.78">
+    <ellipse cx="20" cy="7" rx="7" ry="11" fill="#fce888" opacity=".6"/>
+    <ellipse cx="20" cy="33" rx="7" ry="11" fill="#fce888" opacity=".6"/>
+    <ellipse cx="7" cy="20" rx="11" ry="7" fill="#fce888" opacity=".6"/>
+    <ellipse cx="33" cy="20" rx="11" ry="7" fill="#fce888" opacity=".6"/>
+    <circle cx="20" cy="20" r="14" fill="url(#gYel)" opacity=".68"/>
+    <circle cx="20" cy="20" r="6" fill="#b08800" opacity=".9"/>
+  </g>
+  <!-- lavender TR -->
+  <g transform="translate(242,82)" opacity="0.78">
+    <ellipse cx="24" cy="8" rx="8" ry="12" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="24" cy="40" rx="8" ry="12" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="8" cy="24" rx="12" ry="8" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="40" cy="24" rx="12" ry="8" fill="#d4bce8" opacity=".58"/>
+    <circle cx="24" cy="24" r="17" fill="url(#gLav)" opacity=".7"/>
+    <circle cx="24" cy="24" r="7" fill="#7040b8" opacity=".88"/>
+  </g>
+  <!-- green leaves TR -->
+  <ellipse cx="335" cy="132" rx="32" ry="12" transform="rotate(30 335 132)" fill="#4a7838" opacity=".5"/>
+  <ellipse cx="362" cy="100" rx="26" ry="10" transform="rotate(52 362 100)" fill="#3a6830" opacity=".46"/>
+  <ellipse cx="298" cy="118" rx="20" ry="8" transform="rotate(18 298 118)" fill="#5a8848" opacity=".42"/>
+  <!-- peach TR -->
+  <g transform="translate(357,115)" opacity="0.76">
+    <ellipse cx="18" cy="6" rx="6" ry="10" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="18" cy="30" rx="6" ry="10" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="6" cy="18" rx="10" ry="6" fill="#f8c898" opacity=".6"/>
+    <ellipse cx="30" cy="18" rx="10" ry="6" fill="#f8c898" opacity=".6"/>
+    <circle cx="18" cy="18" r="13" fill="url(#gPch)" opacity=".68"/>
+    <circle cx="18" cy="18" r="5" fill="#c07030" opacity=".9"/>
+  </g>
+  <!-- blue TR -->
+  <g transform="translate(242,138)" opacity="0.75">
+    <ellipse cx="14" cy="5" rx="5" ry="8" fill="#a8c0e0" opacity=".62"/>
+    <ellipse cx="14" cy="23" rx="5" ry="8" fill="#a8c0e0" opacity=".62"/>
+    <ellipse cx="5" cy="14" rx="8" ry="5" fill="#a8c0e0" opacity=".62"/>
+    <ellipse cx="23" cy="14" rx="8" ry="5" fill="#a8c0e0" opacity=".62"/>
+    <circle cx="14" cy="14" r="10" fill="url(#gBlu)" opacity=".7"/>
+    <circle cx="14" cy="14" r="4" fill="#2850a0" opacity=".9"/>
+  </g>
+
+  <!-- BOTTOM LEFT -->
+  <g transform="translate(-18,758)" opacity="0.88">
+    <ellipse cx="72" cy="20" rx="15" ry="25" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="72" cy="108" rx="15" ry="25" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="20" cy="64" rx="25" ry="15" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="124" cy="64" rx="25" ry="15" fill="#f8c0cc" opacity=".5"/>
+    <ellipse cx="38" cy="32" rx="15" ry="25" transform="rotate(-45 38 32)" fill="#f8c0cc" opacity=".45"/>
+    <ellipse cx="106" cy="32" rx="15" ry="25" transform="rotate(45 106 32)" fill="#f8c0cc" opacity=".45"/>
+    <circle cx="72" cy="64" r="50" fill="url(#gPink)" opacity=".75"/>
+    <circle cx="72" cy="64" r="33" fill="#f0a8b8" opacity=".65"/>
+    <circle cx="72" cy="64" r="18" fill="#e08098" opacity=".75"/>
+    <circle cx="72" cy="64" r="8" fill="#c06080" opacity=".9"/>
+  </g>
+  <!-- yellow BL -->
+  <g transform="translate(102,798)" opacity="0.8">
+    <ellipse cx="26" cy="9" rx="8" ry="13" fill="#fce888" opacity=".62"/>
+    <ellipse cx="26" cy="43" rx="8" ry="13" fill="#fce888" opacity=".62"/>
+    <ellipse cx="9" cy="26" rx="13" ry="8" fill="#fce888" opacity=".62"/>
+    <ellipse cx="43" cy="26" rx="13" ry="8" fill="#fce888" opacity=".62"/>
+    <circle cx="26" cy="26" r="18" fill="url(#gYel)" opacity=".7"/>
+    <circle cx="26" cy="26" r="8" fill="#b08800" opacity=".9"/>
+  </g>
+  <!-- lavender BL -->
+  <g transform="translate(142,840)" opacity="0.78">
+    <ellipse cx="22" cy="8" rx="7" ry="11" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="22" cy="36" rx="7" ry="11" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="8" cy="22" rx="11" ry="7" fill="#d4bce8" opacity=".58"/>
+    <ellipse cx="36" cy="22" rx="11" ry="7" fill="#d4bce8" opacity=".58"/>
+    <circle cx="22" cy="22" r="15" fill="url(#gLav)" opacity=".7"/>
+    <circle cx="22" cy="22" r="7" fill="#7040b8" opacity=".88"/>
+  </g>
+  <!-- green BL -->
+  <ellipse cx="60" cy="758" rx="32" ry="12" transform="rotate(30 60 758)" fill="#4a7838" opacity=".5"/>
+  <ellipse cx="108" cy="770" rx="26" ry="10" transform="rotate(52 108 770)" fill="#3a6830" opacity=".46"/>
+  <ellipse cx="28" cy="792" rx="20" ry="8" transform="rotate(14 28 792)" fill="#5a8848" opacity=".42"/>
+  <!-- peach BL -->
+  <g transform="translate(8,840)" opacity="0.75">
+    <ellipse cx="17" cy="6" rx="6" ry="10" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="17" cy="28" rx="6" ry="10" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="6" cy="17" rx="10" ry="6" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="28" cy="17" rx="10" ry="6" fill="#f8c898" opacity=".58"/>
+    <circle cx="17" cy="17" r="12" fill="url(#gPch)" opacity=".66"/>
+    <circle cx="17" cy="17" r="5" fill="#c07030" opacity=".9"/>
+  </g>
+  <!-- blue BL -->
+  <g transform="translate(158,800)" opacity="0.75">
+    <ellipse cx="13" cy="5" rx="5" ry="8" fill="#a8c0e0" opacity=".6"/>
+    <ellipse cx="13" cy="21" rx="5" ry="8" fill="#a8c0e0" opacity=".6"/>
+    <ellipse cx="5" cy="13" rx="8" ry="5" fill="#a8c0e0" opacity=".6"/>
+    <ellipse cx="21" cy="13" rx="8" ry="5" fill="#a8c0e0" opacity=".6"/>
+    <circle cx="13" cy="13" r="9" fill="url(#gBlu)" opacity=".68"/>
+    <circle cx="13" cy="13" r="4" fill="#2050a0" opacity=".9"/>
+  </g>
+
+  <!-- BOTTOM RIGHT -->
+  <g transform="translate(258,748)" opacity="0.85">
+    <ellipse cx="74" cy="16" rx="14" ry="24" fill="#d4bce8" opacity=".5"/>
+    <ellipse cx="74" cy="104" rx="14" ry="24" fill="#d4bce8" opacity=".5"/>
+    <ellipse cx="26" cy="60" rx="24" ry="14" fill="#d4bce8" opacity=".5"/>
+    <ellipse cx="122" cy="60" rx="24" ry="14" fill="#d4bce8" opacity=".5"/>
+    <ellipse cx="40" cy="26" rx="14" ry="24" transform="rotate(-45 40 26)" fill="#d4bce8" opacity=".45"/>
+    <ellipse cx="108" cy="26" rx="14" ry="24" transform="rotate(45 108 26)" fill="#d4bce8" opacity=".45"/>
+    <circle cx="74" cy="60" r="50" fill="url(#gLav)" opacity=".72"/>
+    <circle cx="74" cy="60" r="33" fill="#c8a8e0" opacity=".65"/>
+    <circle cx="74" cy="60" r="19" fill="#a878c8" opacity=".75"/>
+    <circle cx="74" cy="60" r="8" fill="#7848a8" opacity=".9"/>
+  </g>
+  <!-- pink BR -->
+  <g transform="translate(352,808)" opacity="0.8">
+    <ellipse cx="22" cy="8" rx="7" ry="11" fill="#f8c0cc" opacity=".6"/>
+    <ellipse cx="22" cy="36" rx="7" ry="11" fill="#f8c0cc" opacity=".6"/>
+    <ellipse cx="8" cy="22" rx="11" ry="7" fill="#f8c0cc" opacity=".6"/>
+    <ellipse cx="36" cy="22" rx="11" ry="7" fill="#f8c0cc" opacity=".6"/>
+    <circle cx="22" cy="22" r="16" fill="url(#gPink)" opacity=".72"/>
+    <circle cx="22" cy="22" r="7" fill="#c06080" opacity=".9"/>
+  </g>
+  <!-- yellow BR -->
+  <g transform="translate(244,842)" opacity="0.76">
+    <ellipse cx="20" cy="7" rx="7" ry="11" fill="#fce888" opacity=".6"/>
+    <ellipse cx="20" cy="33" rx="7" ry="11" fill="#fce888" opacity=".6"/>
+    <ellipse cx="7" cy="20" rx="11" ry="7" fill="#fce888" opacity=".6"/>
+    <ellipse cx="33" cy="20" rx="11" ry="7" fill="#fce888" opacity=".6"/>
+    <circle cx="20" cy="20" r="14" fill="url(#gYel)" opacity=".66"/>
+    <circle cx="20" cy="20" r="6" fill="#a87800" opacity=".9"/>
+  </g>
+  <!-- green BR -->
+  <ellipse cx="328" cy="752" rx="32" ry="12" transform="rotate(-30 328 752)" fill="#4a7838" opacity=".5"/>
+  <ellipse cx="358" cy="782" rx="26" ry="10" transform="rotate(-52 358 782)" fill="#3a6830" opacity=".46"/>
+  <ellipse cx="295" cy="768" rx="20" ry="8" transform="rotate(-18 295 768)" fill="#5a8848" opacity=".42"/>
+  <!-- peach BR -->
+  <g transform="translate(368,770)" opacity="0.74">
+    <ellipse cx="16" cy="6" rx="6" ry="9" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="16" cy="26" rx="6" ry="9" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="6" cy="16" rx="9" ry="6" fill="#f8c898" opacity=".58"/>
+    <ellipse cx="26" cy="16" rx="9" ry="6" fill="#f8c898" opacity=".58"/>
+    <circle cx="16" cy="16" r="11" fill="url(#gPch)" opacity=".65"/>
+    <circle cx="16" cy="16" r="5" fill="#c07030" opacity=".9"/>
+  </g>
+
+  <!-- scattered tiny accents -->
+  <circle cx="195" cy="45" r="5" fill="#f8c0cc" opacity=".3"/>
+  <circle cx="195" cy="855" r="5" fill="#d4bce8" opacity=".3"/>
+  <circle cx="15" cy="420" r="4" fill="#fce888" opacity=".25"/>
+  <circle cx="375" cy="420" r="4" fill="#a8c0e0" opacity=".25"/>
+  <circle cx="18" cy="280" r="3" fill="#f8c898" opacity=".28"/>
+  <circle cx="372" cy="280" r="3" fill="#f0a0b0" opacity=".28"/>
+  <circle cx="18" cy="580" r="3" fill="#d4bce8" opacity=".28"/>
+  <circle cx="372" cy="580" r="3" fill="#fce888" opacity=".28"/>
+</svg>
+</div>
+
+<!-- ═══ MUSIC OVERLAY ═══ -->
+<div id="musicOverlay">
+  <!-- Background ring decorations -->
+  <div class="ring-deco" style="top:12%;left:8%;animation-delay:0s;">💍</div>
+  <div class="ring-deco" style="top:15%;right:10%;animation-delay:1s;">🌸</div>
+  <div class="ring-deco" style="bottom:18%;left:10%;animation-delay:0.5s;">✨</div>
+  <div class="ring-deco" style="bottom:15%;right:8%;animation-delay:1.5s;">💐</div>
+
+  <!-- Falling petals (created by JS) -->
+
+  <!-- Envelope -->
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="letter-card">
+        <span class="letter-bismillah">﷽</span>
+        <div class="letter-title">Hafiza &amp; Aeizat</div>
+        <div class="letter-subtitle">Walimatul Urus</div>
+        <div class="letter-date">3 Januari 2027</div>
+      </div>
+      <div class="wax-seal">💌</div>
+    </div>
+  </div>
+
+  <!-- Text below -->
+  <div class="overlay-text-wrap">
+    <div class="overlay-names">Jemputan Perkahwinan</div>
+    <div class="overlay-sub">Amirul Hakimi Aeizat &amp; Nur Hafiza</div>
+    <div class="overlay-date">Ahad · 3 Januari 2027</div>
+    <button id="enterBtn" onclick="enterSite()">✦ &nbsp;Buka Jemputan&nbsp; ✦</button>
+  </div>
+</div>
+
+<!-- Hidden YT player -->
+<div id="yt-hidden" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;"></div>
+
+<!-- Floating music btn -->
+<button id="musicBtn" onclick="toggleMusic()">
+  <span id="musicIcon">♪</span>
+</button>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-card">
+    <span class="bismillah">﷽</span>
+    <span class="walimah-tag">Walimatul Urus</span>
+    <div class="couple-illus">👰🤵</div>
+    <div class="hero-names">
+      Hafiza
+      <span class="hero-amp">&amp;</span>
+      Aeizat
+    </div>
+    <div class="hero-date-row">
+      <div class="date-block">
+        <div class="date-month">JAN</div>
+        <div class="date-num">03</div>
+        <div class="date-year">2027</div>
+      </div>
+      <div class="date-sep"></div>
+      <div class="date-block">
+        <div class="date-month">Ahad · Sunday</div>
+        <div class="date-num" style="font-size:26px;padding-top:10px;color:var(--rose);">3 Januari 2027</div>
+        <div class="date-year">&nbsp;</div>
+      </div>
+    </div>
+    <div class="hero-time">11:00am &ndash; 5:00pm</div>
+  </div>
+</div>
+
+<!-- ═══ JEMPUTAN ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">✦</span>
+      <span class="section-label">Jemputan</span>
+      <h2 class="section-title">Bismillahirrahmanirrahim</h2>
+      <p class="section-body">
+        Dengan segala hormatnya, kami mempersilakan<br>
+        <strong style="color:var(--text);font-weight:400;">Tuan / Puan / Saudara / Saudari</strong><br><br>
+        hadir ke majlis perkahwinan putera dan puteri kami.<br>
+        Kehadiran anda amat kami hargai dan sanjungi.
+      </p>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PENGANTIN ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">❧</span>
+      <span class="section-label">Pengantin</span>
+      <div class="couple-grid">
+        <div class="person-card">
+          <div class="person-avatar">🤵</div>
+          <p class="person-name">Amirul Hakimi Aeizat</p>
+          <p class="person-role">Pengantin Lelaki</p>
+          <p class="person-parents">Putera kepada<br>— Nama Bapa —<br>&amp; — Nama Ibu —</p>
+        </div>
+        <div class="couple-and">&amp;</div>
+        <div class="person-card">
+          <div class="person-avatar">👰</div>
+          <p class="person-name">Nur Hafiza</p>
+          <p class="person-role">Pengantin Wanita</p>
+          <p class="person-parents">Puteri kepada<br>— Nama Bapa —<br>&amp; — Nama Ibu —</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAJLIS ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <span class="ornament">✦</span>
+    <span class="section-label">Majlis</span>
+    <h2 class="section-title">Butiran Majlis</h2>
+    <div class="event-card">
+      <span class="event-tag">Akad Nikah</span>
+      <div class="event-date-big">03</div>
+      <div class="event-month">Januari 2027 &middot; Ahad</div>
+      <div class="event-row"><div class="event-icon">🕘</div><div><div class="event-row-label">Masa</div><div class="event-row-value">9:00 Pagi</div></div></div>
+      <div class="event-row"><div class="event-icon">📍</div><div><div class="event-row-label">Tempat</div><div class="event-row-value">— Nama Masjid / Tempat —<br><span style="font-size:12px;color:var(--text-light);">— Alamat Penuh —</span></div></div></div>
+    </div>
+    <div class="event-card" style="margin-top:16px;">
+      <span class="event-tag">Walimatul Urus</span>
+      <div class="event-date-big">03</div>
+      <div class="event-month">Januari 2027 &middot; Ahad</div>
+      <div class="event-row"><div class="event-icon">🕛</div><div><div class="event-row-label">Masa</div><div class="event-row-value">11:00 Pagi – 5:00 Petang</div></div></div>
+      <div class="event-row"><div class="event-icon">📍</div><div><div class="event-row-label">Tempat</div><div class="event-row-value">— Nama Tempat Majlis —<br><span style="font-size:12px;color:var(--text-light);">— Alamat Penuh —</span></div></div></div>
+      <div class="event-row"><div class="event-icon">🍽</div><div><div class="event-row-label">Hidangan</div><div class="event-row-value">— Jenis Hidangan —</div></div></div>
+      <a href="#" class="map-btn" id="mapBtn">🗺 Buka Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="countdown-card">
+      <span class="ornament">⏳</span>
+      <span class="section-label">Menghitung Hari</span>
+      <h2 class="section-title">Lagi Berapa Hari?</h2>
+      <div class="countdown-grid">
+        <div class="countdown-block"><span class="countdown-num" id="cd-days">--</span><span class="countdown-label">Hari</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block"><span class="countdown-num" id="cd-hours">--</span><span class="countdown-label">Jam</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block"><span class="countdown-num" id="cd-mins">--</span><span class="countdown-label">Minit</span></div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-block"><span class="countdown-num" id="cd-secs">--</span><span class="countdown-label">Saat</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DRESS CODE ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">👗</span>
+      <span class="section-label">Kod Pakaian</span>
+      <h2 class="section-title">Dress Code</h2>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap;">
+        <div style="background:linear-gradient(135deg,#fef0f0,#f8e8f8);border:1px solid rgba(201,96,122,.2);border-radius:12px;padding:22px 28px;text-align:center;min-width:128px;">
+          <div style="font-size:28px;margin-bottom:8px;">👔</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text);">Lelaki</div>
+          <div style="font-size:11px;color:var(--rose);margin-top:4px;letter-spacing:1px;">— Warna Tema —</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#fef0f0,#f8e8f8);border:1px solid rgba(201,96,122,.2);border-radius:12px;padding:22px 28px;text-align:center;min-width:128px;">
+          <div style="font-size:28px;margin-bottom:8px;">👗</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text);">Wanita</div>
+          <div style="font-size:11px;color:var(--rose);margin-top:4px;letter-spacing:1px;">— Warna Tema —</div>
+        </div>
+      </div>
+      <p class="section-body" style="margin-top:16px;font-size:13px;">Sila patuhi kod pakaian yang telah ditetapkan. Terima kasih. 🙏</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RSVP ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">✉</span>
+      <span class="section-label">Maklum Balas</span>
+      <h2 class="section-title">Sahkan Kehadiran</h2>
+      <p class="section-body">Mohon sahkan kehadiran sebelum <strong style="color:var(--text);">25 Disember 2026</strong>.</p>
+      <form class="rsvp-form" id="rsvpForm" onsubmit="submitRSVP(event)">
+        <div class="form-group"><label>Nama Penuh</label><input type="text" placeholder="Masukkan nama anda" required></div>
+        <div class="form-group"><label>No. Telefon</label><input type="tel" placeholder="0xx-xxxxxxx"></div>
+        <div class="form-group"><label>Kehadiran</label>
+          <select required>
+            <option value="">Pilih...</option>
+            <option value="ya">✅ Ya, saya hadir</option>
+            <option value="tidak">❌ Maaf, tidak dapat hadir</option>
+            <option value="mungkin">🤔 Mungkin hadir</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Bilangan Tetamu</label>
+          <select>
+            <option value="1">1 orang</option><option value="2">2 orang</option>
+            <option value="3">3 orang</option><option value="4">4 orang</option>
+            <option value="5+">5 orang ke atas</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Ucapan (pilihan)</label><textarea rows="3" placeholder="Tinggalkan ucapan untuk pengantin..."></textarea></div>
+        <button type="submit" class="rsvp-btn">✦ Hantar Maklum Balas ✦</button>
+      </form>
+      <div class="rsvp-success" id="rsvpSuccess">🌸 Terima kasih! Maklum balas anda telah diterima. Kami menanti kehadiran anda!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ UCAPAN ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">💌</span>
+      <span class="section-label">Ucapan</span>
+      <h2 class="section-title">Ucapan Tahniah</h2>
+      <div id="wishesList">
+        <div id="wishesLoading" style="color:var(--text-light);font-size:13px;padding:20px 0;">
+          🌸 Memuatkan ucapan...
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HUBUNGI ═══ -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-card">
+      <span class="ornament">📞</span>
+      <span class="section-label">Hubungi Kami</span>
+      <h2 class="section-title">Sebarang Pertanyaan?</h2>
+      <p class="section-body" style="margin-bottom:20px;">Sila hubungi wali majlis jika ada sebarang pertanyaan.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:+60100000000" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--green),var(--green-light));color:#fff;text-decoration:none;font-size:12px;padding:12px 22px;border-radius:50px;letter-spacing:1px;box-shadow:0 4px 14px rgba(74,103,65,.28);">📞 — Nama Wali —</a>
+        <a href="https://wa.me/60100000000" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-size:12px;padding:12px 22px;border-radius:50px;letter-spacing:1px;box-shadow:0 4px 14px rgba(37,211,102,.28);">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PENUTUP ═══ -->
+<section style="padding-bottom:80px;">
+  <div class="section-inner reveal">
+    <div class="closing-card">
+      <span class="section-label">Terima Kasih</span>
+      <h2 class="section-title">Dari Kami</h2>
+      <div class="closing-names">Amirul &amp; Hafiza</div>
+      <p class="section-body" style="margin-top:14px;">Kehadiran anda adalah hadiah terbesar buat kami.<br>Semoga Allah memberkati dan merahmati kita semua.</p>
+      <div class="hashtag">#AmirulHafiza2027</div>
+      <div class="divider" style="margin-top:22px;"><div class="divider-line" style="background:var(--rose);opacity:.3;"></div><div class="divider-diamond" style="background:var(--rose);"></div><div class="divider-line" style="background:var(--rose);opacity:.3;"></div></div>
+      <p style="color:var(--rose);opacity:.45;font-size:11px;letter-spacing:2px;margin-top:16px;">بَارَكَ اللَّهُ</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ═══ Falling Petals ═══
+(function() {
+  var petals = ['🌸','🌺','🌼','🌷','✿','❀','💮'];
+  var overlay = document.getElementById('musicOverlay');
+  for (var i = 0; i < 18; i++) {
+    var p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.fontSize = (14 + Math.random() * 14) + 'px';
+    p.style.animationDuration = (5 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    overlay.appendChild(p);
+  }
+})();
+
+// ═══ YouTube API ═══
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+var ytPlayer, isPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-hidden', {
+    videoId: 'ivrumxRUz_Y',
+    playerVars: { autoplay: 0, loop: 1, playlist: 'ivrumxRUz_Y', controls: 0, fs: 0, rel: 0 },
+    events: {
+      onStateChange: function(e) {
+        isPlaying = (e.data === YT.PlayerState.PLAYING);
+        updateBtn();
+      }
+    }
+  });
+}
+
+function enterSite() {
+  var env = document.getElementById('envelope');
+  var btn = document.getElementById('enterBtn');
+  btn.style.opacity = '0.5';
+  btn.style.pointerEvents = 'none';
+  // open envelope animation
+  env.classList.add('open');
+  // after envelope opens, fade out overlay and start music
+  setTimeout(function() {
+    var overlay = document.getElementById('musicOverlay');
+    overlay.style.transition = 'opacity 0.7s ease';
+    overlay.style.opacity = '0';
+    setTimeout(function() {
+      overlay.style.display = 'none';
+      var musicBtn = document.getElementById('musicBtn');
+      musicBtn.style.display = 'flex';
+    }, 700);
+  }, 900);
+  // start music within user gesture context
+  var tryPlay = setInterval(function() {
+    if (ytPlayer && ytPlayer.playVideo) {
+      clearInterval(tryPlay);
+      ytPlayer.setVolume(65);
+      ytPlayer.playVideo();
+    }
+  }, 200);
+}
+
+function toggleMusic() {
+  if (!ytPlayer) return;
+  isPlaying ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+}
+
+function updateBtn() {
+  var btn = document.getElementById('musicBtn');
+  isPlaying ? btn.classList.add('playing') : btn.classList.remove('playing');
+}
+
+// ═══ Countdown ═══
+function tick() {
+  var diff = new Date('2027-01-03T09:00:00+08:00') - new Date();
+  if (diff < 0) diff = 0;
+  var pad = function(n){ return String(Math.floor(n)).padStart(2,'0'); };
+  document.getElementById('cd-days').textContent  = pad(diff/86400000);
+  document.getElementById('cd-hours').textContent = pad((diff%86400000)/3600000);
+  document.getElementById('cd-mins').textContent  = pad((diff%3600000)/60000);
+  document.getElementById('cd-secs').textContent  = pad((diff%60000)/1000);
+}
+tick(); setInterval(tick, 1000);
+
+// ═══ Scroll Reveal ═══
+var obs = new IntersectionObserver(function(e){ e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); }); }, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+// ═══ Load Wishes from Google Sheet ═══
+var scriptURL = 'https://script.google.com/macros/s/AKfycbxOc5A-0Pn1oNsTzYfwwqSKupbqG4mSJKnsXwN5Q8WKQNPtfHjymyaiYCXwNcaCefOv/exec'; // ← same link
+
+function loadWishes() {
+  fetch(scriptURL)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      var list = document.getElementById('wishesList');
+
+      if (!data.wishes || data.wishes.length === 0) {
+        list.innerHTML = '<div style="color:var(--text-light);font-size:13px;padding:20px 0;">Belum ada ucapan lagi. Jadilah yang pertama! 🌸</div>';
+        return;
+      }
+
+      var html = '';
+      data.wishes.forEach(function(w) {
+        var hadirIcon = '';
+        if (w.hadir === 'ya') hadirIcon = ' ✅';
+        else if (w.hadir === 'tidak') hadirIcon = ' ❌';
+        else if (w.hadir === 'mungkin') hadirIcon = ' 🤔';
+
+        html += '<div class="wish-card" style="animation:fadeUp 0.6s ease both;">'
+              + '<div class="wish-name">' + escapeHtml(w.nama) + hadirIcon + '</div>'
+              + '<div class="wish-text">' + escapeHtml(w.ucapan) + '</div>'
+              + '</div>';
+      });
+
+      list.innerHTML = html;
+    })
+    .catch(function() {
+      document.getElementById('wishesList').innerHTML =
+        '<div style="color:var(--text-light);font-size:13px;padding:20px 0;">Ucapan tidak dapat dimuatkan. Cuba refresh. 🙏</div>';
+    });
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.toString()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// load wishes bila page dibuka
+loadWishes();
+
+// refresh ucapan setiap 30 saat (real-time feel)
+setInterval(loadWishes, 30000);
+
+// ═══ RSVP ═══
+
+function submitRSVP(e) {
+  e.preventDefault();
+  document.getElementById('rsvpForm').style.display = 'none';
+  document.getElementById('rsvpSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
